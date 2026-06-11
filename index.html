@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pokémon Legends Vault</title>
+<meta name="description" content="Explore regions, discover random Pokémon, and enter the realm of legendary gods." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Cinzel:wght@500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ░░ Particles ░░ -->
+<canvas id="particles" aria-hidden="true"></canvas>
+
+<!-- ░░ Navbar ░░ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">
+      <span class="logo-orb" aria-hidden="true"></span>
+      <span class="logo-text">Legends <em>Vault</em></span>
+    </a>
+    <button id="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#random">Random Pokémon</a></li>
+      <li><a href="#regions">Regions</a></li>
+      <li><a href="#gods">God Tier</a></li>
+      <li><a href="#team">Team Generator</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ░░ 1 · Hero ░░ -->
+<header class="hero" id="home">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-floor"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge reveal">✦ &nbsp;A Cinematic Pokémon Experience</div>
+    <h1 class="hero-title reveal">
+      <span class="line">POKÉMON</span>
+      <span class="line gradient-gold">LEGENDS VAULT</span>
+    </h1>
+    <p class="hero-sub reveal">Explore regions, discover random Pokémon, and enter the realm of legendary gods.</p>
+    <div class="hero-cta reveal">
+      <a href="#random" class="btn btn-primary">Explore Pokémon</a>
+      <a href="#gods" class="btn btn-ghost">View God Tier Legends</a>
+    </div>
+  </div>
+
+  <div class="pokeball-scene" aria-hidden="true">
+    <div class="pokeball">
+      <div class="pb-top"></div>
+      <div class="pb-band"></div>
+      <div class="pb-bottom"></div>
+      <div class="pb-button"><span></span></div>
+      <div class="pb-glow"></div>
+    </div>
+    <div class="pokeball-ring r1"></div>
+    <div class="pokeball-ring r2"></div>
+  </div>
+
+  <a href="#random" class="scroll-indicator" aria-label="Scroll down">
+    <span class="mouse"><span class="wheel"></span></span>
+    <span class="scroll-text">Scroll to explore</span>
+  </a>
+</header>
+
+<main>
+
+<!-- ░░ 3 · Random Pokémon ░░ -->
+<section id="random" class="section">
+  <div class="section-glow violet" aria-hidden="true"></div>
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Wild Encounter Protocol</span>
+      <h2>Random Pokémon <span class="gradient-blue">Encounter</span></h2>
+      <p>Twelve creatures pulled live from the vault. Every roll is a new expedition.</p>
+    </div>
+    <div class="section-actions reveal">
+      <button id="btn-generate" class="btn btn-primary">⟳&ensp;Generate New Pokémon</button>
+    </div>
+    <div id="random-grid" class="poke-grid" aria-live="polite"></div>
+    <div id="random-error" class="error-panel" hidden>
+      <p>⚠ The wild Pokémon fled — couldn't reach the PokéAPI.</p>
+      <button class="btn btn-ghost" id="btn-retry">Try Again</button>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 4 · Regions ░░ -->
+<section id="regions" class="section">
+  <div class="section-glow blue" aria-hidden="true"></div>
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">World Atlas</span>
+      <h2>Pokémon <span class="gradient-blue">Regions</span></h2>
+      <p>Ten worlds. Ten beginnings. Choose where your legend starts.</p>
+    </div>
+    <div id="region-grid" class="region-grid"></div>
+  </div>
+</section>
+
+<!-- ░░ 5 · God Tier ░░ -->
+<section id="gods" class="section section-gods">
+  <div class="cosmic-bg" aria-hidden="true">
+    <div class="cosmic-stars"></div>
+    <div class="cosmic-nebula"></div>
+  </div>
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow gold">Beyond Mortal Power</span>
+      <h2 class="cinzel">God Tier <span class="gradient-gold">Pokémon</span></h2>
+      <p>Creators of time, space, and antimatter. Approach with reverence.</p>
+    </div>
+    <div id="god-grid" class="god-grid"></div>
+  </div>
+</section>
+
+<!-- ░░ 6 · Featured Spotlight ░░ -->
+<section id="featured" class="section">
+  <div class="section-glow crimson" aria-hidden="true"></div>
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Vault Spotlight</span>
+      <h2>Featured <span class="gradient-blue">Showcase</span></h2>
+    </div>
+    <div id="spotlight" class="spotlight glass reveal">
+      <div class="spotlight-loading"><div class="loader"></div></div>
+    </div>
+    <div class="section-actions reveal">
+      <button id="btn-spotlight" class="btn btn-ghost">⟳&ensp;Rotate Spotlight</button>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 7 · Types ░░ -->
+<section id="types" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Elemental Codex</span>
+      <h2>The <span class="gradient-blue">Type</span> Spectrum</h2>
+      <p>Every Pokémon channels an element. Master them all.</p>
+    </div>
+    <div id="type-grid" class="type-grid"></div>
+  </div>
+</section>
+
+<!-- ░░ 8 · Final CTA / Team ░░ -->
+<section id="team" class="section section-final">
+  <div class="cosmic-bg" aria-hidden="true"><div class="cosmic-stars"></div></div>
+  <div class="container">
+    <div class="final-cta reveal">
+      <h2 class="cinzel">Your journey through the<br /><span class="gradient-gold">Pokémon universe</span> begins now.</h2>
+      <button id="btn-team" class="btn btn-primary btn-xl">⚡&ensp;Generate My Pokémon Team</button>
+    </div>
+    <div id="team-grid" class="poke-grid team-grid" aria-live="polite"></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ░░ Footer ░░ -->
+<footer>
+  <div class="container footer-inner">
+    <a href="#home" class="nav-logo"><span class="logo-orb"></span><span class="logo-text">Legends <em>Vault</em></span></a>
+    <p class="disclaimer">This is a fan-made Pokémon showcase website. Pokémon and related names belong to their respective owners.</p>
+    <p class="credit">Data courtesy of <a href="https://pokeapi.co" target="_blank" rel="noopener">PokéAPI</a></p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
